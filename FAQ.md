@@ -2,6 +2,8 @@ This FAQ is work-in-progress.
 
 ### What does `gobin` give me that the `go` tool doesn't?
 
+Currently, if you use the `go` tool to install a top level command, and you want to respect that command's module dependencies, you must be inside an existing Go module. By contrast, `gobin` will build using module information from the top level command being installed (if available), so you can get builds with deterministically reproducible dependencies without needing to create a module. Replace and exclude clauses in the command's `go.mod` file will also be respected.
+
 Compared to the Go 1.11 series, with `gobin` you:
 
 * get some of the behaviour of `go get`, `go install` and `go run` combined
