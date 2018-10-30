@@ -2,7 +2,6 @@
 
 Compared to the Go 1.11 series, with `gobin` you:
 
-* have the same version resolution semantics
 * get some of the behaviour of `go get`, `go install` and `go run` combined
 * can have multiple versions of a tool available
 * have the equivalent of `go get` whilst in module-aware mode but this does not modify your `go.mod`; indeed you can choose whether you want to run in global mode (the default) or main-module mode for the install/run operation
