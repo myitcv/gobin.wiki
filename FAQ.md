@@ -1,3 +1,5 @@
+This FAQ is work-in-progress.
+
 ### What does `gobin` give me that the `go` tool doesn't?
 
 Compared to the Go 1.11 series, with `gobin` you:
