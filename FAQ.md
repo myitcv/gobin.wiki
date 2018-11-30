@@ -39,6 +39,14 @@ In the course of discussing these various issues a number of other points/questi
 * do all globally-installed tools share the same `go.mod`? i.e. are they installed effecitvely into the same "GOPATH" where they share dependencies, or is each tool installed using exactly the dependencies defined via it's respective `go.mod`?
 * should main-module installed tools share the same `go.mod` as the non-tool dependencies in the main-module?
 
+### Hang on, isn't `gobin` a tool too? Catch-22?
+
+Yes, it is a tool. And just like the `go` tool can compile itself, `gobin` can install itself. But, like the `go` tool, we  need to bootstrap the process by installing `gobin` "by hand" (see the [README](https://github.com/myitcv/gobin/blob/master/README.md)). Then you can do things like:
+
+```
+gobin github.com/myitcv/gobin
+```
+
 ### What is the goal for `gobin`?
 
 `gobin` is an experiment, as such there are no expectations over its future.
