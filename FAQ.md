@@ -60,4 +60,27 @@ There are a number of potential outcomes, not limited to the following list:
  this is a WIP experiment. This project may die, move, etc at any time, until further notice
  * ...
 
+### To apply `replace`/`exclude` directives or not to apply `replace`/`exclude` directives?
 
+The discussion in https://go-review.googlesource.com/c/go/+/148517/ touches on a key question we faced when we came to implement `gobin`: should `replace` and `exclude` directives in the `main` package's module's `go.mod` be applied when we install said `main` package?
+
+For `gobin`, we decided the answer was "yes". But there are some compelling arguments for and against this position, which we try to summarise below. 
+
+Arguments for applying `replace`/`exclude` directives:
+
+* ...
+
+Arguments against applying `replace`/`exclude` directives:
+
+* If the `main` package's module is used as a dependency of another module, then, all else being equal, the `replace`/`exclude` directives will not be applied. So why should installation of the `main` package be any different?
+* If a large fraction of binaries can't build (or don't work) using committed, mainline versions of their dependencies, that would mean that the ecosystem is in a very bad state (and we should do something more drastic to fix it, not just hack around it) - _to quote @bcmills_
+* CI tests for a module should probably be run against the "outside view" of a module (https://github.com/golang/go/issues/24666). Hence the argument that we should apply `replace`/`exclude` directives because that's what is tested in CI goes away
+* ...
+
+Options we have with respect to applying (or otherwise) `replace`/`exclude` directives, in an approximate order from "do nothing" to "apply everything":
+
+* ignore `replace`/`exclude` directives in the `main` package's module's `go.mod` and do not provide an option to do anything else
+* ignore `replace`/`exclude` directives in the `main` package's module's `go.mod` and allow the user to override certain modules/dependencies via `-replace`, `-exclude` and `-require` flags
+* only apply `replace`/`exclude` directives in the `main` package's module's `go.mod` _if the user asks us to_, e.g. via a flag `-apply`. Note the default here is "apply all" as opposed to the `-require`/`-replace`/`-exclude` flag option which is per dependency
+* apply all `replace`/`exclude` directives in the `main` package's module's `go.mod` (this is currently what `gobin` does)
+* ...
