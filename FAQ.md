@@ -57,6 +57,5 @@ There are a number of potential outcomes, not limited to the following list:
 * it lives on as a separate tool outside of the Go distribution
 * parts of `gobin` are absorbed into the `go` tool
 * a variant of `gobin` is vendored and distributed alongside the `go` tool, much like `godoc` was in in Go 1.11 and earlier
- this is a WIP experiment. This project may die, move, etc at any time, until further notice
- * ...
+* ...
 
